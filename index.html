@@ -6,43 +6,89 @@
 <title>BOT ZONE | AI Tools</title>
 <meta name="theme-color" content="#071b14">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--bg:#061710;--panel:#0d261c;--gold:#e8bd55;--green:#27c17e;--muted:#a8beb2;--line:#254638}
+:root{
+--bg:#061710;--panel:#0d261c;--gold:#e8bd55;
+--green:#27c17e;--muted:#a8beb2;--line:#254638
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top right,#173c2b,#061710 48%);color:#f4fff8;font:15px system-ui,Arial}
-header{position:sticky;top:0;background:#061710ed;border-bottom:1px solid var(--line);z-index:5}
+body{
+margin:0;background:radial-gradient(circle at top right,#173c2b,#061710 48%);
+color:#f4fff8;font:15px system-ui,Arial
+}
+header{
+position:sticky;top:0;background:#061710ed;
+border-bottom:1px solid var(--line);z-index:5
+}
 .wrap{max-width:1120px;margin:auto;padding:16px}
-.top,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top,.row{
+display:flex;align-items:center;justify-content:space-between;
+gap:10px;flex-wrap:wrap
+}
 .brand{font-size:23px;font-weight:900}
 .brand span,.gold{color:var(--gold)}
 nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-button{border:0;border-radius:10px;padding:11px 15px;background:var(--gold);color:#1b180d;font-weight:800;cursor:pointer}
-button.secondary{background:#1b3b2d;color:white;border:1px solid var(--line)}
+button{
+border:0;border-radius:10px;padding:11px 15px;
+background:var(--gold);color:#1b180d;font-weight:800;cursor:pointer
+}
+button.secondary{
+background:#1b3b2d;color:white;border:1px solid var(--line)
+}
 button.danger{background:#762e2e;color:white}
-button:disabled{opacity:.5}
+button:disabled{opacity:.5;cursor:not-allowed}
 .tab{padding:9px 12px}
 .hero{padding:34px 0 20px}
 .hero h1{font-size:clamp(30px,6vw,48px);line-height:1.08}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.card{background:linear-gradient(145deg,#102d21,#0a2017);border:1px solid var(--line);border-radius:17px;padding:17px}
+.grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:14px
+}
+.card{
+background:linear-gradient(145deg,#102d21,#0a2017);
+border:1px solid var(--line);border-radius:17px;padding:17px
+}
 .section{padding:18px 0 28px}
 .hidden{display:none!important}
-input,textarea,select{width:100%;background:#061710;color:white;border:1px solid #315643;border-radius:10px;padding:12px;margin:6px 0 12px;font:inherit}
-textarea{min-height:100px}
+input,textarea,select{
+width:100%;background:#061710;color:white;border:1px solid #315643;
+border-radius:10px;padding:12px;margin:6px 0 12px;font:inherit
+}
+textarea{min-height:120px;resize:vertical}
 label{font-size:13px;color:var(--muted)}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--gold);font-size:12px}
+.pill{
+display:inline-block;border:1px solid var(--line);border-radius:99px;
+padding:5px 10px;color:var(--gold);font-size:12px
+}
 .muted{color:var(--muted)}
-.notice{padding:12px;border-radius:12px;background:#183a2a;border:1px solid #315c42;margin:10px 0}
-.result{white-space:pre-wrap;background:#061710;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.notice{
+padding:12px;border-radius:12px;background:#183a2a;
+border:1px solid #315c42;margin:10px 0
+}
+.result{
+white-space:pre-wrap;overflow-wrap:anywhere;
+background:#061710;border:1px solid var(--line);
+border-radius:10px;padding:14px;margin-top:10px;
+min-height:100px;line-height:1.6
+}
 .small{font-size:12px}
 .tablewrap{overflow:auto}
 table{width:100%;border-collapse:collapse;min-width:650px}
-td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}
+td,th{
+text-align:left;padding:10px;border-bottom:1px solid var(--line);
+font-size:13px
+}
 .price{font-size:26px;font-weight:900;color:var(--gold)}
-footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);text-align:center}
+footer{
+border-top:1px solid var(--line);padding:25px 0;
+color:var(--muted);text-align:center
+}
 .authbox{max-width:480px;margin:20px auto}
+.bot-heading{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 </style>
 </head>
+
 <body>
 <header>
 <div class="wrap">
@@ -61,18 +107,26 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);text-a
 </header>
 
 <main class="wrap">
+
 <section id="home" class="page">
 <div class="hero">
 <span class="pill">SMART AI TOOLS • BOT ZONE</span>
 <h1>Tumia AI.<br><span class="gold">Rahisisha maisha.</span></h1>
-<p class="muted">Karibu BOT ZONE — sehemu moja yenye zana za kusaidia kazi, biashara, masomo na mawasiliano.</p>
+<p class="muted">
+Karibu BOT ZONE — sehemu moja yenye zana za kusaidia kazi,
+biashara, masomo na mawasiliano.
+</p>
 <button onclick="show('bots')">Anza kutumia bots</button>
 <button class="secondary" onclick="show('packages')">Angalia vifurushi</button>
 </div>
+
 <div class="grid">
-<div class="card"><h3>📄 CV Maker</h3><p class="muted">Andaa CV yako.</p></div>
-<div class="card"><h3>🧮 Math Solver</h3><p class="muted">Fanya hesabu.</p></div>
-<div class="card"><h3>📈 Business Profit</h3><p class="muted">Kokotoa faida.</p></div>
+<div class="card"><h3>📄 CV Maker</h3><p class="muted">Andaa CV yako kwa msaada wa AI.</p></div>
+<div class="card"><h3>🧮 Math Solver</h3><p class="muted">Fahamu hesabu hatua kwa hatua.</p></div>
+<div class="card"><h3>📈 Business Profit</h3><p class="muted">Panga biashara na faida.</p></div>
+<div class="card"><h3>🌍 Translate</h3><p class="muted">Tafsiri lugha mbalimbali.</p></div>
+<div class="card"><h3>📚 Study Assistant</h3><p class="muted">Jifunze kwa msaada wa AI.</p></div>
+<div class="card"><h3>💬 AI Chat</h3><p class="muted">Zungumza na msaidizi wa AI.</p></div>
 </div>
 </section>
 
@@ -86,42 +140,56 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);text-a
 <section id="packages" class="page hidden section">
 <h2>💎 Vifurushi</h2>
 <div id="packageGrid" class="grid"></div>
+
 <div id="payBox" class="card hidden" style="margin-top:16px">
 <h3>Ombi la malipo</h3>
 <div id="selectedPackage" class="notice"></div>
+
 <label>Namba uliyolipia (Mixx by Yas)</label>
 <input id="payerPhone" placeholder="07XXXXXXXX">
+
 <label>Namba ya kumbukumbu ya muamala</label>
 <input id="txnRef" placeholder="Transaction ID">
+
 <button onclick="sendPayment()">Tuma ombi la malipo</button>
-<p class="small muted">Lipa Namba: 157444240 — PAULO ELIAS MKIWA.</p>
+<p class="small muted">
+Lipa Namba: 157444240 — PAULO ELIAS MKIWA.
+</p>
 </div>
 </section>
 
 <section id="account" class="page hidden section">
 <h2>👤 Akaunti yangu</h2>
+
 <div id="authArea" class="card authbox">
 <div class="row">
 <button id="loginMode" onclick="authMode('login')">Ingia</button>
 <button class="secondary" id="signupMode" onclick="authMode('signup')">Jisajili</button>
 </div>
+
 <div id="nameWrap" class="hidden">
 <label>Jina lako</label>
 <input id="displayName" placeholder="Jina kamili">
 </div>
+
 <label>Email</label>
 <input id="email" type="email" placeholder="email@example.com">
+
 <label>Password</label>
 <input id="password" type="password" placeholder="Password">
+
 <button id="authBtn" onclick="submitAuth()">Ingia</button>
 <p id="authMsg" class="muted small"></p>
 </div>
+
 <div id="userArea" class="card hidden">
 <div id="profileInfo"></div>
 <button class="secondary" onclick="loadMyData()">Onyesha upya taarifa</button>
 <button class="danger" onclick="logout()">Toka</button>
+
 <h3>Maombi yangu ya malipo</h3>
 <div id="myPayments"></div>
+
 <h3>Usajili wangu</h3>
 <div id="mySubs"></div>
 </div>
@@ -130,58 +198,113 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);text-a
 <section id="admin" class="page hidden section">
 <h2>🛡️ Admin Dashboard</h2>
 <p class="muted">Usimamizi wa BOT ZONE.</p>
+
 <div class="grid">
 <div class="card">
 <h3>Maombi ya malipo</h3>
 <div id="adminPayments" class="tablewrap"></div>
 </div>
+
 <div class="card">
 <h3>Vifurushi</h3>
 <div id="adminPackages"></div>
+
 <label>Jina la kifurushi</label>
 <input id="newPackName" placeholder="Basic">
+
 <div class="row">
-<div><label>Bei TSh</label><input id="newPackPrice" type="number"></div>
-<div><label>Muda siku</label><input id="newPackDays" type="number" value="30"></div>
+<div>
+<label>Bei TSh</label>
+<input id="newPackPrice" type="number">
 </div>
+<div>
+<label>Muda siku</label>
+<input id="newPackDays" type="number" value="30">
+</div>
+</div>
+
 <button onclick="addPackage()">Ongeza kifurushi</button>
 </div>
+
 <div class="card">
 <h3>Bots</h3>
 <div id="adminBots"></div>
+
 <label>Jina la bot</label>
 <input id="newBotName">
+
 <label>Slug</label>
 <input id="newBotSlug">
+
 <label>Maelezo</label>
 <input id="newBotDesc">
+
 <button onclick="addBot()">Ongeza bot</button>
 </div>
 </div>
 </section>
+
 </main>
 
 <footer>© 2026 BOT ZONE • Built for smarter work.</footer>
 
 <script>
+/* =========================================
+   BOT ZONE CONFIGURATION
+========================================= */
+
 const SUPABASE_URL="https://wczqdyyepulrogwcuftb.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_KLQblhyexWXmYp9F1VYqPQ_9TiPC0Lo";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
-let currentUser=null,isAdmin=false,authType='login',selectedPackage=null,packages=[],bots=[];
+const db=window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_PUBLISHABLE_KEY
+);
+
+const AI_FUNCTION_NAME="bot-zone-ai";
+
+let currentUser=null;
+let isAdmin=false;
+let authType='login';
+let selectedPackage=null;
+let packages=[];
+let bots=[];
+let activeBotSlug=null;
+let lastBotAnswer='';
 
 const defaultBots=[
-{name:'CV Maker',slug:'cv-maker',description:'Tengeneza CV.'},
-{name:'Math Solver',slug:'math-solver',description:'Hesabu za msingi.'},
-{name:'Business Profit',slug:'business-profit',description:'Kokotoa faida.'},
-{name:'Translate',slug:'translate',description:'Tafsiri maneno.'},
-{name:'Study Assistant',slug:'study-assistant',description:'Msaidizi wa masomo.'},
-{name:'AI Chat',slug:'ai-chat',description:'Mazungumzo ya demo.'}
+{name:'CV Maker',slug:'cv-maker',description:'Tengeneza CV ya kitaalamu.'},
+{name:'Math Solver',slug:'math-solver',description:'Tatua hesabu na pata maelezo ya hatua.'},
+{name:'Business Profit',slug:'business-profit',description:'Msaada wa biashara, gharama na faida.'},
+{name:'Translate',slug:'translate',description:'Tafsiri lugha mbalimbali.'},
+{name:'Study Assistant',slug:'study-assistant',description:'Msaidizi wa masomo na kujifunza.'},
+{name:'AI Chat',slug:'ai-chat',description:'Zungumza na AI kuhusu mada mbalimbali.'}
 ];
+
+/* =========================================
+   GENERAL FUNCTIONS
+========================================= */
+
+function escapeHTML(value){
+return String(value??'').replace(/[&<>"']/g,function(c){
+return {
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c];
+});
+}
 
 function show(id){
 document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
+
+const page=document.getElementById(id);
+if(!page)return;
+
+page.classList.remove('hidden');
+
 if(id==='admin'&&isAdmin)loadAdmin();
 if(id==='account')refreshAccount();
 if(id==='bots')renderBots();
@@ -189,267 +312,710 @@ if(id==='bots')renderBots();
 
 function authMode(m){
 authType=m;
+
 document.getElementById('nameWrap').classList.toggle('hidden',m!=='signup');
 document.getElementById('authBtn').textContent=m==='signup'?'Jisajili':'Ingia';
+
 document.getElementById('loginMode').classList.toggle('secondary',m!=='login');
 document.getElementById('signupMode').classList.toggle('secondary',m!=='signup');
+
+document.getElementById('authMsg').textContent='';
 }
+
+/* =========================================
+   AUTHENTICATION
+========================================= */
 
 async function ensureProfile(u){
 const {error}=await db.from('profiles').upsert({
 id:u.id,
 display_name:u.user_metadata?.display_name||null
 },{onConflict:'id'});
-if(error)console.warn(error.message);
+
+if(error)console.warn('Profile:',error.message);
 }
 
 async function submitAuth(){
 const email=document.getElementById('email').value.trim();
 const password=document.getElementById('password').value;
-if(!email||!password)return alert('Weka email na password.');
+const msg=document.getElementById('authMsg');
+
+if(!email||!password){
+alert('Weka email na password.');
+return;
+}
+
 let r;
+
 if(authType==='signup'){
+const displayName=document.getElementById('displayName').value.trim();
+
 r=await db.auth.signUp({
-email,password,
-options:{data:{display_name:document.getElementById('displayName').value.trim()}}
+email,
+password,
+options:{data:{display_name:displayName}}
 });
-if(r.error)return alert(r.error.message);
-if(r.data.session)await initUser(r.data.user);
-alert('Usajili umetumwa. Angalia email kuthibitisha akaunti ikiwa inahitajika.');
+
+if(r.error){
+msg.textContent=r.error.message;
+return;
+}
+
+if(r.data.session&&r.data.user){
+await initUser(r.data.user);
+}
+
+msg.textContent='Usajili umetumwa. Angalia email kuthibitisha akaunti ikiwa inahitajika.';
 }else{
 r=await db.auth.signInWithPassword({email,password});
-if(r.error)return alert(r.error.message);
+
+if(r.error){
+msg.textContent=r.error.message;
+return;
+}
+
 await initUser(r.data.user);
-alert('Umeingia kikamilifu.');
+msg.textContent='Umeingia kikamilifu.';
 }
 }
 
 async function initUser(u){
+if(!u)return;
+
 currentUser=u;
 isAdmin=u.app_metadata?.role==='admin';
+
 await ensureProfile(u);
-document.getElementById('who').textContent=u.email+(isAdmin?' • ADMIN':'');
+
+document.getElementById('who').textContent=
+u.email+(isAdmin?' • ADMIN':'');
+
 document.getElementById('adminNav').classList.toggle('hidden',!isAdmin);
+
 refreshAccount();
 loadMyData();
 }
 
 async function logout(){
 await db.auth.signOut();
-currentUser=null;isAdmin=false;
+
+currentUser=null;
+isAdmin=false;
+
 document.getElementById('who').textContent='Hujasajiliwa';
 document.getElementById('adminNav').classList.add('hidden');
-refreshAccount();show('home');
+
+refreshAccount();
+show('home');
 }
 
 function refreshAccount(){
 document.getElementById('authArea').classList.toggle('hidden',!!currentUser);
 document.getElementById('userArea').classList.toggle('hidden',!currentUser);
-if(currentUser)document.getElementById('profileInfo').innerHTML=
-'<b>'+currentUser.email+'</b><p class="muted">'+(isAdmin?'Admin':'Mteja')+'</p>';
+
+if(currentUser){
+document.getElementById('profileInfo').innerHTML=
+'<b>'+escapeHTML(currentUser.email)+'</b><p class="muted">'+
+(isAdmin?'Admin':'Mteja')+'</p>';
 }
+}
+
+/* =========================================
+   USER ACCOUNT DATA
+========================================= */
 
 async function loadMyData(){
 if(!currentUser)return;
-let p=await db.from('payment_requests').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false});
-document.getElementById('myPayments').innerHTML=p.error?p.error.message:
-(p.data.length?p.data.map(x=>`<div class="notice">TSh ${x.amount_tzs} • ${x.transaction_reference} • ${x.status}</div>`).join(''):'Hakuna maombi bado.');
-let s=await db.from('subscriptions').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false});
-document.getElementById('mySubs').innerHTML=s.error?s.error.message:
-(s.data.length?s.data.map(x=>`<div class="notice">${x.status} • Mwisho ${new Date(x.ends_at).toLocaleDateString()}</div>`).join(''):'Hakuna subscription.');
+
+const p=await db.from('payment_requests')
+.select('*')
+.eq('user_id',currentUser.id)
+.order('created_at',{ascending:false});
+
+document.getElementById('myPayments').innerHTML=p.error?
+escapeHTML(p.error.message):
+(p.data.length?p.data.map(x=>`
+<div class="notice">
+TSh ${Number(x.amount_tzs).toLocaleString()}
+• ${escapeHTML(x.transaction_reference)}
+• ${escapeHTML(x.status)}
+</div>
+`).join(''):'Hakuna maombi bado.');
+
+const s=await db.from('subscriptions')
+.select('*')
+.eq('user_id',currentUser.id)
+.order('created_at',{ascending:false});
+
+document.getElementById('mySubs').innerHTML=s.error?
+escapeHTML(s.error.message):
+(s.data.length?s.data.map(x=>`
+<div class="notice">
+${escapeHTML(x.status)}
+• Mwisho ${new Date(x.ends_at).toLocaleDateString()}
+</div>
+`).join(''):'Hakuna subscription.');
 }
 
+/* =========================================
+   BOTS AND PACKAGES CATALOG
+========================================= */
+
 async function loadCatalog(){
-let b=await db.from('bots').select('*').eq('active',true).order('created_at');
+const b=await db.from('bots')
+.select('*')
+.eq('active',true)
+.order('created_at');
+
 bots=b.error||!b.data.length?defaultBots:b.data;
-let p=await db.from('packages').select('*').eq('active',true).order('price_tzs');
+
+const p=await db.from('packages')
+.select('*')
+.eq('active',true)
+.order('price_tzs');
+
 packages=p.error?[]:p.data;
-renderBots();renderPackages();
+
+renderBots();
+renderPackages();
 }
 
 function renderBots(){
-document.getElementById('botGrid').innerHTML=bots.map(b=>
-`<div class="card"><h3>🤖 ${b.name}</h3><p class="muted">${b.description||''}</p><button onclick="openBot('${b.slug}')">Fungua bot</button></div>`
-).join('');
+document.getElementById('botGrid').innerHTML=bots.map(b=>`
+<div class="card">
+<h3>🤖 ${escapeHTML(b.name)}</h3>
+<p class="muted">${escapeHTML(b.description||'')}</p>
+<button onclick="openBot('${escapeHTML(b.slug)}')">Fungua bot</button>
+</div>
+`).join('');
 }
 
 function renderPackages(){
 document.getElementById('packageGrid').innerHTML=packages.length?
-packages.map(p=>`<div class="card"><span class="pill">${p.duration_days} siku</span><h3>${p.name}</h3><div class="price">TSh ${Number(p.price_tzs).toLocaleString()}</div><button onclick="choosePackage('${p.id}')">Chagua kifurushi</button></div>`).join(''):
+packages.map(p=>`
+<div class="card">
+<span class="pill">${Number(p.duration_days)} siku</span>
+<h3>${escapeHTML(p.name)}</h3>
+<div class="price">TSh ${Number(p.price_tzs).toLocaleString()}</div>
+<button onclick="choosePackage('${escapeHTML(p.id)}')">Chagua kifurushi</button>
+</div>
+`).join(''):
 '<div class="card">Hakuna vifurushi vilivyowekwa kwa sasa.</div>';
 }
 
 function choosePackage(id){
-if(!currentUser){show('account');return alert('Ingia au jisajili kwanza.')}
+if(!currentUser){
+show('account');
+alert('Ingia au jisajili kwanza.');
+return;
+}
+
 selectedPackage=packages.find(p=>p.id===id);
-document.getElementById('selectedPackage').textContent=selectedPackage.name+' — TSh '+selectedPackage.price_tzs;
+
+if(!selectedPackage)return;
+
+document.getElementById('selectedPackage').textContent=
+selectedPackage.name+' — TSh '+Number(selectedPackage.price_tzs).toLocaleString();
+
 document.getElementById('payBox').classList.remove('hidden');
 }
 
+/* =========================================
+   PAYMENT REQUEST
+========================================= */
+
 async function sendPayment(){
 if(!currentUser||!selectedPackage)return;
+
 const phone=document.getElementById('payerPhone').value.trim();
 const ref=document.getElementById('txnRef').value.trim();
-if(!phone||!ref)return alert('Jaza simu na transaction ID.');
+
+if(!phone||!ref){
+alert('Jaza simu na transaction ID.');
+return;
+}
+
 const {error}=await db.from('payment_requests').insert({
-user_id:currentUser.id,package_id:selectedPackage.id,
-amount_tzs:selectedPackage.price_tzs,payer_phone:phone,
-transaction_reference:ref,status:'pending'
+user_id:currentUser.id,
+package_id:selectedPackage.id,
+amount_tzs:selectedPackage.price_tzs,
+payer_phone:phone,
+transaction_reference:ref,
+status:'pending'
 });
-if(error)return alert(error.message);
+
+if(error){
+alert(error.message);
+return;
+}
+
 alert('Ombi limetumwa. Subiri Admin athibitishe.');
+
 document.getElementById('payBox').classList.add('hidden');
+document.getElementById('payerPhone').value='';
+document.getElementById('txnRef').value='';
+
 loadMyData();
 }
 
+/* =========================================
+   AI BOT INTERFACE
+========================================= */
+
 function openBot(slug){
-const panel=document.getElementById('toolPanel');
-panel.classList.remove('hidden');
-let body='';
-if(slug==='cv-maker')body=`
-<h3>📄 CV Maker</h3>
-<label>Jina kamili</label><input id="cvName">
-<label>Simu na email</label><input id="cvContact">
-<label>Elimu</label><textarea id="cvEdu"></textarea>
-<label>Ujuzi na uzoefu</label><textarea id="cvSkills"></textarea>
-<button onclick="makeCV()">Tengeneza na pakua CV</button><div id="cvOut" class="result"></div>`;
-else if(slug==='math-solver')body=`
-<h3>🧮 Math Solver</h3>
-<input id="mathExpr" placeholder="Mfano 25+15*2">
-<button onclick="solveMath()">Kokotoa</button><div id="mathOut" class="result"></div>`;
-else if(slug==='business-profit')body=`
-<h3>📈 Business Profit</h3>
-<label>Mapato</label><input id="income" type="number">
-<label>Gharama</label><input id="cost" type="number">
-<button onclick="profitCalc()">Kokotoa</button><div id="profitOut" class="result"></div>`;
-else if(slug==='translate')body=`
-<h3>🌍 Translate</h3>
-<input id="word" placeholder="hello, asante, book...">
-<button onclick="translateWord()">Tafsiri</button><div id="transOut" class="result"></div>`;
-else if(slug==='study-assistant')body=`
-<h3>📚 Study Assistant</h3>
-<p>5 × 6 = ?</p><select id="quizAnswer"><option value="">Chagua</option><option>11</option><option>30</option><option>56</option></select>
-<button onclick="quizCheck()">Angalia</button><div id="quizOut" class="result"></div>`;
-else body=`
-<h3>💬 AI Chat Demo</h3>
-<p class="muted">Haijaunganishwa na AI API halisi bado.</p>
-<textarea id="chatInput" placeholder="Andika ujumbe"></textarea>
-<button onclick="chatDemo()">Tuma</button><div id="chatOut" class="result"></div>`;
-panel.innerHTML=body;
+if(!currentUser){
+show('account');
+alert('Ingia kwanza ili kutumia AI Bots.');
+return;
 }
 
+activeBotSlug=slug;
+lastBotAnswer='';
+
+const bot=bots.find(x=>x.slug===slug)||defaultBots.find(x=>x.slug===slug);
+const title=bot?.name||slug;
+const description=bot?.description||'Msaidizi wako wa AI';
+
+const panel=document.getElementById('toolPanel');
+panel.classList.remove('hidden');
+
+panel.innerHTML=`
+<div class="bot-heading">
+<div>
+<h3>🤖 ${escapeHTML(title)}</h3>
+<p class="muted">${escapeHTML(description)}</p>
+</div>
+<span class="pill">AI API</span>
+</div>
+
+<div class="notice">
+Karibu! Andika swali au maelekezo yako hapa chini.
+AI itakusaidia kulingana na kazi ya bot hii.
+</div>
+
+<label>Ujumbe wako</label>
+
+<textarea id="botMessage" maxlength="6000"
+placeholder="${escapeHTML('Andika hapa unachotaka '+title+' ikusaidie...')}"></textarea>
+
+<div class="row">
+<button id="askBotButton" onclick="askBot()">Tuma kwa AI</button>
+<button class="secondary" onclick="clearBotChat()">Futa</button>
+</div>
+
+<p id="botStatus" class="muted small"></p>
+
+<div id="botOutput" class="result">
+Jibu la AI litaonekana hapa.
+</div>
+
+<button class="secondary" onclick="downloadBotAnswer()" style="margin-top:10px">
+Pakua jibu
+</button>
+`;
+
+const input=document.getElementById('botMessage');
+
+input.addEventListener('keydown',function(event){
+if(event.key==='Enter'&&!event.shiftKey){
+event.preventDefault();
+askBot();
+}
+});
+
+panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* =========================================
+   REAL AI CONNECTION
+   Supabase Edge Function: bot-zone-ai
+========================================= */
+
+async function askBot(){
+if(!currentUser){
+alert('Ingia kwanza.');
+return;
+}
+
+const input=document.getElementById('botMessage');
+const output=document.getElementById('botOutput');
+const status=document.getElementById('botStatus');
+const button=document.getElementById('askBotButton');
+
+if(!input||!output||!status||!button)return;
+
+const message=input.value.trim();
+
+if(!message){
+alert('Andika ujumbe kwanza.');
+return;
+}
+
+if(message.length>6000){
+alert('Ujumbe ni mrefu sana.');
+return;
+}
+
+button.disabled=true;
+button.textContent='Inatuma...';
+status.textContent='AI inafikiria. Tafadhali subiri...';
+output.textContent='';
+
+try{
+
+/* Hakikisha bado kuna session ya mtumiaji */
+const {data:sessionData,error:sessionError}=await db.auth.getSession();
+
+if(sessionError)throw sessionError;
+
+if(!sessionData.session){
+throw new Error('Session imeisha. Ingia tena kwenye akaunti yako.');
+}
+
+/* Tuma ombi kwa Edge Function */
+const {data,error}=await db.functions.invoke(AI_FUNCTION_NAME,{
+body:{
+bot:activeBotSlug,
+message:message
+}
+});
+
+if(error){
+let detail=error.message||'Tatizo la kuwasiliana na AI.';
+
+try{
+if(error.context&&typeof error.context.json==='function'){
+const info=await error.context.json();
+detail=info.error||info.message||detail;
+}
+}catch(e){}
+
+throw new Error(detail);
+}
+
+if(data?.error){
+throw new Error(data.error);
+}
+
+if(!data||typeof data.answer!=='string'||!data.answer.trim()){
+throw new Error('AI haijarudisha jibu. Jaribu tena.');
+}
+
+lastBotAnswer=data.answer;
+output.textContent=data.answer;
+status.textContent='✓ Jibu limepatikana.';
+
+}catch(error){
+console.error('BOT ZONE AI ERROR:',error);
+
+output.textContent='Imeshindikana kupata jibu: '+error.message;
+status.textContent='Kuna tatizo la muunganisho.';
+
+}finally{
+button.disabled=false;
+button.textContent='Tuma kwa AI';
+}
+}
+
+function clearBotChat(){
+const input=document.getElementById('botMessage');
+const output=document.getElementById('botOutput');
+const status=document.getElementById('botStatus');
+
+if(input)input.value='';
+if(output)output.textContent='Jibu la AI litaonekana hapa.';
+if(status)status.textContent='';
+
+lastBotAnswer='';
+}
+
+function downloadBotAnswer(){
+if(!lastBotAnswer.trim()){
+alert('Hakuna jibu la kupakua.');
+return;
+}
+
+downloadText(
+(activeBotSlug||'bot-zone')+'-jibu.txt',
+lastBotAnswer
+);
+}
+
+/* =========================================
+   DOWNLOAD TEXT
+========================================= */
+
 function downloadText(name,text){
-let a=document.createElement('a');
-let u=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
-a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);
+const a=document.createElement('a');
+
+const u=URL.createObjectURL(
+new Blob([text],{type:'text/plain;charset=utf-8'})
+);
+
+a.href=u;
+a.download=name;
+document.body.appendChild(a);
+a.click();
+a.remove();
+
+URL.revokeObjectURL(u);
 }
-function makeCV(){
-let t=`CURRICULUM VITAE\n${document.getElementById('cvName').value}\n${document.getElementById('cvContact').value}\n\nELIMU\n${document.getElementById('cvEdu').value}\n\nUJUZI NA UZOEFU\n${document.getElementById('cvSkills').value}`;
-document.getElementById('cvOut').textContent=t;downloadText('CV.txt',t);
-}
-function solveMath(){
-let s=document.getElementById('mathExpr').value.trim();
-if(!/^[0-9+\-*/().%\s]+$/.test(s))return document.getElementById('mathOut').textContent='Tumia alama za hesabu pekee.';
-try{document.getElementById('mathOut').textContent='Jibu: '+Function('"use strict";return ('+s+')')()}
-catch(e){document.getElementById('mathOut').textContent='Hesabu si sahihi.'}
-}
-function profitCalc(){
-let a=Number(document.getElementById('income').value),b=Number(document.getElementById('cost').value);
-document.getElementById('profitOut').textContent='Faida/Hasara: TSh '+(a-b).toLocaleString();
-}
-function translateWord(){
-let d={hello:'Habari / Hujambo',asante:'Thank you',thankyou:'Asante',book:'Kitabu',water:'Maji',good:'Nzuri',love:'Upendo',work:'Kazi',money:'Pesa',school:'Shule'};
-let w=document.getElementById('word').value.trim().toLowerCase();
-document.getElementById('transOut').textContent=d[w]||'Neno halipo kwenye kamusi hii ndogo.';
-}
-function quizCheck(){
-document.getElementById('quizOut').textContent=document.getElementById('quizAnswer').value==='30'?'Hongera! Jibu sahihi.':'Jaribu tena.';
-}
-function chatDemo(){
-let q=document.getElementById('chatInput').value.trim();
-document.getElementById('chatOut').textContent=q?'Hii ni demo. AI API halisi bado haijaunganishwa.':'Andika ujumbe kwanza.';
-}
+
+/* =========================================
+   ADMIN DASHBOARD
+========================================= */
 
 async function loadAdmin(){
 if(!isAdmin)return;
-let r=await db.from('payment_requests').select('*').order('created_at',{ascending:false});
-document.getElementById('adminPayments').innerHTML=r.error?r.error.message:
-(r.data.length?`<table><tr><th>Mteja</th><th>Kiasi</th><th>Simu</th><th>Muamala</th><th>Hali</th><th>Hatua</th></tr>${r.data.map(x=>`<tr><td>${x.user_id.slice(0,8)}</td><td>${x.amount_tzs}</td><td>${x.payer_phone}</td><td>${x.transaction_reference}</td><td>${x.status}</td><td>${x.status==='pending'?`<button onclick="reviewPayment('${x.id}','approved')">Approve</button><button class="danger" onclick="reviewPayment('${x.id}','rejected')">Reject</button>`:'—'}</td></tr>`).join('')}</table>`:'Hakuna maombi.');
-let p=await db.from('packages').select('*').order('created_at',{ascending:false});
-document.getElementById('adminPackages').innerHTML=p.error?p.error.message:
-(p.data||[]).map(x=>`<div class="notice">${x.name} • TSh ${x.price_tzs} • ${x.duration_days} siku • ${x.active?'Active':'Inactive'} <button class="secondary" onclick="togglePackage('${x.id}',${!x.active})">${x.active?'Zima':'Washa'}</button></div>`).join('');
-let b=await db.from('bots').select('*').order('created_at');
-document.getElementById('adminBots').innerHTML=b.error?b.error.message:
-(b.data||[]).map(x=>`<div class="notice">${x.name} • ${x.active?'Active':'Inactive'} <button class="secondary" onclick="toggleBot('${x.id}',${!x.active})">${x.active?'Zima':'Washa'}</button></div>`).join('');
+
+const r=await db.from('payment_requests')
+.select('*')
+.order('created_at',{ascending:false});
+
+document.getElementById('adminPayments').innerHTML=r.error?
+escapeHTML(r.error.message):
+(r.data.length?`
+<table>
+<tr>
+<th>Mteja</th><th>Kiasi</th><th>Simu</th>
+<th>Muamala</th><th>Hali</th><th>Hatua</th>
+</tr>
+${r.data.map(x=>`
+<tr>
+<td>${escapeHTML(x.user_id.slice(0,8))}</td>
+<td>${Number(x.amount_tzs).toLocaleString()}</td>
+<td>${escapeHTML(x.payer_phone)}</td>
+<td>${escapeHTML(x.transaction_reference)}</td>
+<td>${escapeHTML(x.status)}</td>
+<td>
+${x.status==='pending'?`
+<button onclick="reviewPayment('${escapeHTML(x.id)}','approved')">Approve</button>
+<button class="danger" onclick="reviewPayment('${escapeHTML(x.id)}','rejected')">Reject</button>
+`:'—'}
+</td>
+</tr>
+`).join('')}
+</table>
+`:'Hakuna maombi.');
+
+const p=await db.from('packages')
+.select('*')
+.order('created_at',{ascending:false});
+
+document.getElementById('adminPackages').innerHTML=p.error?
+escapeHTML(p.error.message):
+(p.data||[]).map(x=>`
+<div class="notice">
+${escapeHTML(x.name)}
+• TSh ${Number(x.price_tzs).toLocaleString()}
+• ${Number(x.duration_days)} siku
+• ${x.active?'Active':'Inactive'}
+<button class="secondary" onclick="togglePackage('${escapeHTML(x.id)}',${!x.active})">
+${x.active?'Zima':'Washa'}
+</button>
+</div>
+`).join('');
+
+const b=await db.from('bots')
+.select('*')
+.order('created_at');
+
+document.getElementById('adminBots').innerHTML=b.error?
+escapeHTML(b.error.message):
+(b.data||[]).map(x=>`
+<div class="notice">
+${escapeHTML(x.name)}
+• ${x.active?'Active':'Inactive'}
+<button class="secondary" onclick="toggleBot('${escapeHTML(x.id)}',${!x.active})">
+${x.active?'Zima':'Washa'}
+</button>
+</div>
+`).join('');
 }
 
 async function reviewPayment(id,status){
 if(!isAdmin)return;
-let {error}=await db.from('payment_requests').update({
-status,admin_note:'Reviewed by admin',reviewed_at:new Date().toISOString()
-}).eq('id',id);
-if(error)return alert(error.message);
+
+const {error}=await db.from('payment_requests')
+.update({
+status,
+admin_note:'Reviewed by admin',
+reviewed_at:new Date().toISOString()
+})
+.eq('id',id);
+
+if(error){
+alert(error.message);
+return;
+}
+
 if(status==='approved'){
-let q=await db.from('payment_requests').select('user_id,package_id').eq('id',id).single();
+const q=await db.from('payment_requests')
+.select('user_id,package_id')
+.eq('id',id)
+.single();
+
 if(!q.error&&q.data.package_id){
-let p=await db.from('packages').select('duration_days').eq('id',q.data.package_id).single();
+const p=await db.from('packages')
+.select('duration_days')
+.eq('id',q.data.package_id)
+.single();
+
 if(!p.error){
-let start=new Date(),end=new Date(start.getTime()+p.data.duration_days*86400000);
-let ins=await db.from('subscriptions').insert({
-user_id:q.data.user_id,package_id:q.data.package_id,
-status:'active',starts_at:start.toISOString(),ends_at:end.toISOString()
+const start=new Date();
+const end=new Date(start.getTime()+p.data.duration_days*86400000);
+
+const ins=await db.from('subscriptions').insert({
+user_id:q.data.user_id,
+package_id:q.data.package_id,
+status:'active',
+starts_at:start.toISOString(),
+ends_at:end.toISOString()
 });
-if(ins.error)alert('Subscription haikuundwa: '+ins.error.message);
+
+if(ins.error){
+alert('Subscription haikuundwa: '+ins.error.message);
 }
 }
 }
-alert('Ombi limehakikiwa.');loadAdmin();
+}
+
+alert('Ombi limehakikiwa.');
+loadAdmin();
 }
 
 async function addPackage(){
 if(!isAdmin)return;
-let name=document.getElementById('newPackName').value.trim();
-let price=Number(document.getElementById('newPackPrice').value);
-let days=Number(document.getElementById('newPackDays').value);
-if(!name||price<1||days<1)return alert('Jaza taarifa zote.');
-let r=await db.from('packages').insert({name,price_tzs:price,duration_days:days,active:true});
-if(r.error)return alert(r.error.message);
-loadAdmin();loadCatalog();
-}
-async function addBot(){
-if(!isAdmin)return;
-let name=document.getElementById('newBotName').value.trim();
-let slug=document.getElementById('newBotSlug').value.trim();
-let description=document.getElementById('newBotDesc').value.trim();
-if(!name||!slug)return alert('Jaza jina na slug.');
-let r=await db.from('bots').insert({name,slug,description,active:true});
-if(r.error)return alert(r.error.message);
-loadAdmin();loadCatalog();
-}
-async function togglePackage(id,active){
-let r=await db.from('packages').update({active}).eq('id',id);
-if(r.error)alert(r.error.message);loadAdmin();loadCatalog();
-}
-async function toggleBot(id,active){
-let r=await db.from('bots').update({active}).eq('id',id);
-if(r.error)alert(r.error.message);loadAdmin();loadCatalog();
+
+const name=document.getElementById('newPackName').value.trim();
+const price=Number(document.getElementById('newPackPrice').value);
+const days=Number(document.getElementById('newPackDays').value);
+
+if(!name||price<1||days<1){
+alert('Jaza taarifa zote.');
+return;
 }
 
-db.auth.onAuthStateChange((_event,session)=>{
-if(session?.user)initUser(session.user);
-else{
-currentUser=null;isAdmin=false;
+const r=await db.from('packages').insert({
+name,
+price_tzs:price,
+duration_days:days,
+active:true
+});
+
+if(r.error){
+alert(r.error.message);
+return;
+}
+
+alert('Kifurushi kimeongezwa.');
+loadAdmin();
+loadCatalog();
+}
+
+async function addBot(){
+if(!isAdmin)return;
+
+const name=document.getElementById('newBotName').value.trim();
+const slug=document.getElementById('newBotSlug').value.trim();
+const description=document.getElementById('newBotDesc').value.trim();
+
+if(!name||!slug){
+alert('Jaza jina na slug.');
+return;
+}
+
+if(!/^[a-z0-9-]+$/.test(slug)){
+alert('Slug itumie herufi ndogo, namba au alama ya - pekee.');
+return;
+}
+
+const r=await db.from('bots').insert({
+name,
+slug,
+description,
+active:true
+});
+
+if(r.error){
+alert(r.error.message);
+return;
+}
+
+alert('Bot imeongezwa.');
+loadAdmin();
+loadCatalog();
+}
+
+async function togglePackage(id,active){
+if(!isAdmin)return;
+
+const r=await db.from('packages')
+.update({active})
+.eq('id',id);
+
+if(r.error){
+alert(r.error.message);
+return;
+}
+
+loadAdmin();
+loadCatalog();
+}
+
+async function toggleBot(id,active){
+if(!isAdmin)return;
+
+const r=await db.from('bots')
+.update({active})
+.eq('id',id);
+
+if(r.error){
+alert(r.error.message);
+return;
+}
+
+loadAdmin();
+loadCatalog();
+}
+
+/* =========================================
+   AUTH SESSION LISTENER
+========================================= */
+
+db.auth.onAuthStateChange((event,session)=>{
+if(session?.user){
+if(event==='SIGNED_IN'||event==='INITIAL_SESSION'||event==='TOKEN_REFRESHED'){
+initUser(session.user);
+}
+}else{
+currentUser=null;
+isAdmin=false;
+
 document.getElementById('who').textContent='Hujasajiliwa';
 document.getElementById('adminNav').classList.add('hidden');
+
 refreshAccount();
 }
 });
 
+/* =========================================
+   START APPLICATION
+========================================= */
+
 (async()=>{
 authMode('login');
 await loadCatalog();
-let {data}=await db.auth.getSession();
-if(data.session)await initUser(data.session.user);
+
+const {data,error}=await db.auth.getSession();
+
+if(error){
+console.error(error.message);
+}
+
+if(data?.session?.user){
+await initUser(data.session.user);
+}
 })();
 </script>
 </body>
