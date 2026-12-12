@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b14">
+<title>BOT ZONE | Smart Digital Bots</title>
+<style>
+:root{
+ --bg:#071b14;--panel:#10291f;--panel2:#163629;
+ --green:#20c878;--gold:#e9bd65;--white:#f5fff9;
+ --muted:#a5b9ad;--line:#284739;--red:#ff7777;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);
+ font-family:Arial,sans-serif;line-height:1.6}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:#091e17;
+ border-bottom:1px solid var(--line);padding:12px 5%}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:23px;font-weight:900;color:var(--green)}
+.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:17px;flex-wrap:wrap}
+.navlinks a{color:var(--white);text-decoration:none;font-size:13px}
+.menu{background:var(--panel2);color:white;border:1px solid var(--line);
+ padding:8px 12px;border-radius:8px}
+.hero{padding:65px 6% 45px;text-align:center;
+ background:radial-gradient(ellipse at top,#174c34,#071b14 70%)}
+.tag{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(36px,7vw,65px);line-height:1.1;margin:18px 0}
+h1 span{color:var(--green)}
+.hero p{color:var(--muted);max-width:620px;margin:15px auto}
+.btn{background:var(--green);color:#052015;border:0;padding:12px 19px;
+ border-radius:9px;font-weight:bold}
+.btn2{background:transparent;color:white;border:1px solid var(--line);
+ padding:11px 17px;border-radius:9px}
+.wrap{max-width:1100px;margin:auto;padding:35px 5%}
+.section-title{font-size:26px;margin:0 0 7px}
+.sub{color:var(--muted);margin:0 0 24px}
+.stats,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat,.card,.tool,.payment,.account{background:var(--panel);
+ border:1px solid var(--line);border-radius:15px;padding:19px}
+.stat strong{font-size:24px;color:var(--green)}
+.card{transition:.2s}
+.card:hover{border-color:var(--green);transform:translateY(-3px)}
+.card-icon{font-size:28px}
+.card h3{margin:8px 0}
+.card p{color:var(--muted);font-size:13px;min-height:42px}
+.price{color:var(--gold);font-weight:bold}
+.card button{width:100%;margin-top:12px}
+.tool{display:none;margin-top:22px}
+.tool.active{display:block}
+.tool h3{color:var(--green);margin-top:0}
+.field{margin:12px 0}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+input,textarea,select{width:100%;padding:12px;border-radius:8px;
+ background:#071b14;color:white;border:1px solid var(--line);outline:none}
+textarea{min-height:100px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--green)}
+.result{background:#071b14;border:1px solid var(--line);padding:15px;
+ border-radius:9px;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.price-card{background:var(--panel);border:1px solid var(--line);
+ padding:20px;border-radius:14px}
+.price-card h3{color:var(--green)}
+.amount{font-size:28px;color:var(--gold);font-weight:bold}
+.payment-number{font-size:32px;font-weight:bold;color:var(--gold);
+ letter-spacing:2px}
+.note{color:var(--muted);font-size:12px}
+footer{border-top:1px solid var(--line);padding:30px 5%;
+ text-align:center;color:var(--muted)}
+.hidden{display:none!important}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ background:var(--green);color:#052015;padding:12px 20px;
+ border-radius:10px;display:none;z-index:30}
+@media(max-width:700px){
+ .navlinks{display:none}
+ .grid,.stats,.price-grid{grid-template-columns:repeat(2,1fr)}
+ .hero{padding:48px 5%}
+}
+@media(max-width:420px){
+ .grid,.stats,.price-grid{grid-template-columns:1fr}
+ .payment-number{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="nav">
+  <div class="logo">BOT<span>ZONE</span> 🤖</div>
+  <nav class="navlinks">
+   <a href="#home">Home</a>
+   <a href="#bots">Bots</a>
+   <a href="#plans">Bei</a>
+   <a href="#payment">Malipo</a>
+  </nav>
+  <button class="menu" onclick="showSection('account')">Akaunti</button>
+ </div>
+</header>
+
+<section class="hero" id="home">
+ <div class="tag">SMART BOTS • SIMPLE SOLUTIONS</div>
+ <h1>Karibu <span>BOT ZONE</span></h1>
+ <p>Jukwaa la huduma za kidigitali. Tumia bots mbalimbali
+ kurahisisha kazi zako, kujifunza na kukuza biashara yako.</p>
+ <div class="actions" style="justify-content:center">
+  <a href="#bots"><button class="btn">ANZA KUTUMIA BOTS</button></a>
+  <a href="#plans"><button class="btn2">ANGALIA BEI</button></a>
+ </div>
+</section>
+
+<main class="wrap">
+ <div class="stats">
+  <div class="stat"><strong>06</strong><br><span class="note">Bots za kuanzia</span></div>
+  <div class="stat"><strong>24/7</strong><br><span class="note">Website inapatikana</span></div>
+  <div class="stat"><strong>Easy</strong><br><span class="note">Rahisi kutumia</span></div>
+ </div>
+
+ <section id="bots" style="margin-top:48px">
+  <h2 class="section-title">🤖 Chagua BOT yako</h2>
+  <p class="sub">Chagua huduma unayotaka kutumia.</p>
+  <div class="grid">
+   <article class="card">
+    <div class="card-icon">📄</div><h3>CV MAKER BOT</h3>
+    <p>Tengeneza wasifu wa kazi kwa urahisi.</p>
+    <div class="price">TSh 500 / CV (mfano)</div>
+    <button class="btn" onclick="openBot('cv')">Fungua BOT</button>
+   </article>
+   <article class="card">
+    <div class="card-icon">🧮</div><h3>MATH BOT</h3>
+    <p>Fanya hesabu za haraka.</p>
+    <div class="price">BURE</div>
+    <button class="btn" onclick="openBot('math')">Fungua BOT</button>
+   </article>
+   <article class="card">
+    <div class="card-icon">💼</div><h3>BUSINESS BOT</h3>
+    <p>Hesabu gharama, mauzo na faida.</p>
+    <div class="price">BURE</div>
+    <button class="btn" onclick="openBot('business')">Fungua BOT</button>
+   </article>
+   <article class="card">
+    <div class="card-icon">🌍</div><h3>TRANSLATE BOT</h3>
+    <p>Tafsiri maneno na misemo ya kawaida.</p>
+    <div class="price">BURE - BASIC</div>
+    <button class="btn" onclick="openBot('translate')">Fungua BOT</button>
+   </article>
+   <article class="card">
+    <div class="card-icon">🎓</div><h3>STUDY BOT</h3>
+    <p>Jaribu maswali ya maarifa na kujifunza.</p>
+    <div class="price">BURE</div>
+    <button class="btn" onclick="openBot('study')">Fungua BOT</button>
+   </article>
+   <article class="card">
+    <div class="card-icon">🤖</div><h3>AI CHAT BOT</h3>
+    <p>Msaidizi wa maswali ya kawaida.</p>
+    <div class="price">DEMO</div>
+    <button class="btn" onclick="openBot('chat')">Fungua BOT</button>
+   </article>
+  </div>
+ </section>
+
+ <!-- CV BOT -->
+ <section class="tool" id="cv">
+  <h3>📄 CV MAKER BOT</h3>
+  <p class="note">Jaza taarifa zako ili kuandaa CV ya msingi.</p>
+  <div class="field"><label>Majina kamili</label><input id="cvname"></div>
+  <div class="field"><label>Namba ya simu</label><input id="cvphone"></div>
+  <div class="field"><label>Email</label><input id="cvemail"></div>
+  <div class="field"><label>Elimu</label><textarea id="cvedu"></textarea></div>
+  <div class="field"><label>Uzoefu wa kazi / Ujuzi</label><textarea id="cvskills"></textarea></div>
+  <button class="btn" onclick="makeCV()">TENGENEZA CV</button>
+  <div id="cvresult" class="result hidden"></div>
+  <button id="cvdownload" class="btn2 hidden" onclick="downloadCV()">PAKUA CV .TXT</button>
+ </section>
+
+ <!-- MATH BOT -->
+ <section class="tool" id="math">
+  <h3>🧮 MATH BOT</h3>
+  <div class="field"><label>Namba ya kwanza</label><input id="num1" type="number"></div>
+  <div class="field"><label>Operesheni</label>
+   <select id="operation">
+    <option value="+">Jumlisha (+)</option>
+    <option value="-">Toa (-)</option>
+    <option value="*">Zidisha (×)</option>
+    <option value="/">Gawanya (÷)</option>
+    <option value="%">Asilimia (%)</option>
+   </select>
+  </div>
+  <div class="field"><label>Namba ya pili</label><input id="num2" type="number"></div>
+  <button class="btn" onclick="calculate()">HESABU</button>
+  <div id="mathresult" class="result hidden"></div>
+ </section>
+
+ <!-- BUSINESS BOT -->
+ <section class="tool" id="business">
+  <h3>💼 BUSINESS PROFIT BOT</h3>
+  <div class="field"><label>Gharama za bidhaa (TSh)</label><input id="cost" type="number"></div>
+  <div class="field"><label>Bei ya kuuza (TSh)</label><input id="selling" type="number"></div>
+  <div class="field"><label>Idadi ya bidhaa</label><input id="quantity" type="number" value="1"></div>
+  <button class="btn" onclick="profit()">HESABU FAIDA</button>
+  <div id="profitresult" class="result hidden"></div>
+ </section>
+
+ <!-- TRANSLATE BOT -->
+ <section class="tool" id="translate">
+  <h3>🌍 TRANSLATE BOT</h3>
+  <p class="note">Kamusi ndogo ya majaribio; si tafsiri ya AI.</p>
+  <div class="field"><label>Andika neno au sentensi fupi ya kawaida</label>
+   <input id="word" placeholder="Mfano: hello">
+  </div>
+  <select id="lang">
+   <option value="sw">English → Kiswahili</option>
+   <option value="en">Kiswahili → English</option>
+  </select>
+  <button class="btn" style="margin-top:12px" onclick="translateWord()">TAFSIRI</button>
+  <div id="transresult" class="result hidden"></div>
+ </section>
+
+ <!-- STUDY BOT -->
+ <section class="tool" id="study">
+  <h3>🎓 STUDY BOT</h3>
+  <p id="question">Swali litaonekana hapa.</p>
+  <div id="answers"></div>
+  <div id="studyresult" class="result">Bonyeza ANZA KUJIFUNZA.</div>
+  <button class="btn" onclick="nextQuestion()">ANZA / SWALI LINALOFUATA</button>
+ </section>
+
+ <!-- CHAT BOT -->
+ <section class="tool" id="chat">
+  <h3>🤖 AI CHAT BOT – DEMO</h3>
+  <p class="note">Toleo hili linatumia majibu ya kanuni rahisi, si AI halisi.</p>
+  <div id="chatlog" class="result">BOT ZONE: Karibu! Niulize swali.</div>
+  <div class="field"><input id="chatinput" placeholder="Andika ujumbe wako..."></div>
+  <button class="btn" onclick="chatSend()">TUMA UJUMBE</button>
+ </section>
+
+ <!-- PLANS -->
+ <section id="plans" style="margin-top:55px">
+  <h2 class="section-title">💎 Vifurushi vyetu</h2>
+  <p class="sub">Bei hizi ni za kuanzia na zinaweza kubadilishwa.</p>
+  <div class="price-grid">
+   <div class="price-card">
+    <h3>FREE</h3><div class="amount">TSh 0</div>
+    <p>Math BOT</p><p>Business BOT</p><p>Study BOT</p>
+    <button class="btn2" onclick="openBot('math')">TUMIA BURE</button>
+   </div>
+   <div class="price-card">
+    <h3>BASIC</h3><div class="amount">3,000</div>
+    <p>Huduma za msingi</p><p>CV BOT</p><p>Matumizi ya mwezi</p>
+    <button class="btn" onclick="choosePlan('Basic',3000)">CHAGUA BASIC</button>
+   </div>
+   <div class="price-card">
+    <h3>PRO</h3><div class="amount">5,000</div>
+    <p>Huduma za Premium</p><p>Vipaumbele vya matumizi</p><p>Matumizi ya mwezi</p>
+    <button class="btn" onclick="choosePlan('Pro',5000)">CHAGUA PRO</button>
+   </div>
+  </div>
+ </section>
+
+ <!-- PAYMENT -->
+ <section id="payment" style="margin-top:50px">
+  <h2 class="section-title">💳 Lipa kwa Mixx by Yas</h2>
+  <p class="sub">Lipa kisha wasilisha kumbukumbu kwa ajili ya uhakiki.</p>
+  <div class="payment">
+   <div class="note">LIPA NAMBA</div>
+   <div class="payment-number">157444240</div>
+   <div><b>Jina:</b> PAULO ELIAS MKIWA</div>
+   <div><b>Mtandao:</b> Mixx by Yas</div>
+   <button class="btn2" onclick="copyNumber()">NAKILI LIPA NAMBA</button>
+   <hr style="border-color:var(--line);margin:20px 0">
+   <div class="field"><label>Jina lako</label><input id="payer" placeholder="Jina kamili"></div>
+   <div class="field"><label>Namba yako ya simu</label><input id="payerphone" placeholder="07XXXXXXXX"></div>
+   <div class="field"><label>Kifurushi</label>
+    <select id="selectedplan">
+     <option value="Basic - 3000">Basic - TSh 3,000</option>
+     <option value="Pro - 5000">Pro - TSh 5,000</option>
+     <option value="CV - 500">CV - TSh 500</option>
+    </select>
+   </div>
+   <div class="field"><label>Namba ya kumbukumbu ya muamala</label><input id="reference" placeholder="Weka transaction ID"></div>
+   <button class="btn" onclick="submitPayment()">WASILISHA MALIPO</button>
+   <p class="note">Kumbuka: Hifadhi hii ni ya majaribio kwenye kifaa chako pekee.
+   Haijatumwa kwa Admin wala kuthibitisha malipo.</p>
+   <div id="paymentresult" class="result hidden"></div>
+  </div>
+ </section>
+
+ <!-- ACCOUNT -->
+ <section class="account" id="account" style="margin-top:35px">
+  <h2>👤 Akaunti yangu</h2>
+  <p class="note">Toleo la kwanza la majaribio. Akaunti za mtandaoni zitaunganishwa kupitia Supabase.</p>
+  <div class="field"><label>Jina lako</label><input id="accountname" placeholder="Jina kamili"></div>
+  <div class="field"><label>Email</label><input id="accountemail" type="email" placeholder="Email yako"></div>
+  <button class="btn2" onclick="saveProfile()">HIFADHI KWENYE KIFAA</button>
+  <div id="profilemessage" class="result hidden"></div>
+ </section>
+</main>
+
+<footer>
+ <div class="logo">BOT<span>ZONE</span> 🤖</div>
+ <p>Smart Bots. Simple Solutions.</p>
+ <p>© <span id="year"></span> BOT ZONE. All rights reserved.</p>
+ <p class="note">Huduma na matokeo hutegemea uwezo wa kila BOT.</p>
+</footer>
+<div id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let currentCV="";
+let plan="Basic";
+
+function notify(message){
+ const t=$("toast");t.textContent=message;t.style.display="block";
+ setTimeout(()=>t.style.display="none",2500);
+}
+
+function openBot(id){
+ document.querySelectorAll(".tool").forEach(x=>x.classList.remove("active"));
+ $(id).classList.add("active");
+ $(id).scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function showSection(id){
+ $(id).scrollIntoView({behavior:"smooth"});
+}
+
+function makeCV(){
+ const name=$("cvname").value.trim();
+ if(!name){notify("Weka jina lako kwanza");return}
+ currentCV=`CURRICULUM VITAE
+${name.toUpperCase()}
+
+MAWASILIANO
+Simu: ${$("cvphone").value}
+Email: ${$("cvemail").value}
+
+ELIMU
+${$("cvedu").value}
+
+UJUZI NA UZOEFU
+${$("cvskills").value}
+
+MAREJEO
+Yatatolewa kwa ombi.
+
+CV hii ni rasimu ya kuhariri kabla ya kuituma.`;
+ $("cvresult").textContent=currentCV;
+ $("cvresult").classList.remove("hidden");
+ $("cvdownload").classList.remove("hidden");
+}
+
+function downloadCV(){
+ const blob=new Blob([currentCV],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="BOT-ZONE-CV.txt";a.click();
+ URL.revokeObjectURL(url);
+}
+
+function calculate(){
+ const a=Number($("num1").value),b=Number($("num2").value);
+ if($("num1").value===""||$("num2").value===""){
+ notify("Jaza namba zote");return;
+ }
+ const op=$("operation").value;
+ let result;
+ if(op==="+")result=a+b;
+ if(op==="-")result=a-b;
+ if(op==="*")result=a*b;
+ if(op==="/"){
+  if(b===0){notify("Huwezi kugawanya kwa sifuri");return}
+  result=a/b;
+ }
+ if(op==="%")result=a*b/100;
+ $("mathresult").textContent="Jibu: "+result.toLocaleString("en-US");
+ $("mathresult").classList.remove("hidden");
+}
+
+function profit(){
+ const c=Number($("cost").value);
+ const s=Number($("selling").value);
+ const q=Number($("quantity").value);
+ if($("cost").value===""||$("selling").value===""||q<=0){
+ notify("Jaza taarifa zote kwa usahihi");return;
+ }
+ const totalCost=c*q,totalSales=s*q,p=totalSales-totalCost;
+ $("profitresult").textContent=
+ "Gharama jumla: TSh "+totalCost.toLocaleString()+
+ "\nMauzo jumla: TSh "+totalSales.toLocaleString()+
+ "\n"+(p>=0?"FAIDA: ":"HASARA: ")+"TSh "+Math.abs(p).toLocaleString();
+ $("profitresult").classList.remove("hidden");
+}
+
+const dictionary={
+ sw:{
+ hello:"Habari",good:"Nzuri",thank:"Asante",thanks:"Asante",
+ welcome:"Karibu",love:"Upendo",water:"Maji",food:"Chakula",
+ book:"Kitabu",school:"Shule",work:"Kazi",money:"Pesa",
+ friend:"Rafiki",family:"Familia",morning:"Asubuhi",
+ goodbye:"Kwaheri",yes:"Ndiyo",no:"Hapana"
+ },
+ en:{
+ habari:"Hello",nzuri:"Good",asante:"Thank you",karibu:"Welcome",
+ upendo:"Love",maji:"Water",chakula:"Food",kitabu:"Book",
+ shule:"School",kazi:"Work",pesa:"Money",rafiki:"Friend",
+ familia:"Family",asubuhi:"Morning",kwaheri:"Goodbye",
+ ndiyo:"Yes",hapana:"No"
+ }
+};
+
+function translateWord(){
+ const w=$("word").value.trim().toLowerCase();
+ if(!w){notify("Andika neno kwanza");return}
+ const dict=dictionary[$("lang").value];
+ const result=dict[w]||"Neno halipo kwenye kamusi hii ya majaribio.";
+ $("transresult").textContent="Matokeo: "+result;
+ $("transresult").classList.remove("hidden");
+}
+
+const questions=[
+ {q:"Mji mkuu wa Tanzania ni upi?",a:["Dodoma","Tabora","Mwanza"],c:0},
+ {q:"2 + 5 ni ngapi?",a:["6","7","8"],c:1},
+ {q:"Bahari kubwa duniani ni ipi?",a:["Hindi","Pacific","Atlantiki"],c:1},
+ {q:"Lugha ya taifa ya Tanzania ni ipi?",a:["Kiingereza","Kiswahili","Kiarabu"],c:1},
+ {q:"Mwaka una miezi mingapi?",a:["10","11","12"],c:2}
+];
+let qi=-1,score=0,answered=false;
+
+function nextQuestion(){
+ qi=(qi+1)%questions.length;answered=false;
+ const q=questions[qi];
+ $("question").textContent="Swali "+(qi+1)+": "+q.q;
+ $("answers").innerHTML="";
+ q.a.forEach((a,i)=>{
+  const b=document.createElement("button");
+  b.className="btn2";
+  b.style.margin="5px";
+  b.textContent=a;
+  b.onclick=()=>answer(i);
+  $("answers").appendChild(b);
+ });
+ $("studyresult").textContent="Chagua jibu lako.";
+}
+
+function answer(i){
+ if(answered)return;
+ answered=true;
+ if(i===questions[qi].c){
+  score++;
+  $("studyresult").textContent="Hongera! Jibu sahihi. Alama: "+score;
+ }else{
+  $("studyresult").textContent="Jibu si sahihi. Jibu sahihi: "+questions[qi].a[questions[qi].c];
+ }
+}
+
+function chatSend(){
+ const msg=$("chatinput").value.trim();
+ if(!msg)return;
+ const log=$("chatlog");
+ let reply="Samahani, sijalielewa vizuri. Jaribu kuuliza kuhusu BOT ZONE, hesabu au huduma zetu.";
+ const m=msg.toLowerCase();
+ if(m.includes("habari"))reply="Habari! Karibu BOT ZONE. Nikusaidie nini?";
+ else if(m.includes("bei")||m.includes("malipo"))reply="Basic ni TSh 3,000 na Pro ni TSh 5,000 kwa mwezi. Hizi ni bei za mfano.";
+ else if(m.includes("cv"))reply="Tumia CV MAKER BOT kuandaa rasimu ya CV yako.";
+ else if(m.includes("hesabu"))reply="Tumia MATH BOT kwa kujumlisha, kutoa, kuzidisha na kugawanya.";
+ else if(m.includes("asante"))reply="Karibu sana! BOT ZONE inakukaribisha.";
+ log.textContent+="\n\nWEWE: "+msg+"\nBOT ZONE: "+reply;
+ $("chatinput").value="";
+}
+
+function choosePlan(name,price){
+ plan=name;
+ $("selectedplan").value=name+" - "+price;
+ $("payment").scrollIntoView({behavior:"smooth"});
+}
+
+function copyNumber(){
+ navigator.clipboard.writeText("157444240")
+ .then(()=>notify("Lipa Namba imenakiliwa"))
+ .catch(()=>notify("Lipa Namba: 157444240"));
+}
+
+function submitPayment(){
+ const name=$("payer").value.trim();
+ const phone=$("payerphone").value.trim();
+ const ref=$("reference").value.trim();
+ if(!name||!phone||!ref){
+ notify("Jaza taarifa zote za malipo");return;
+ }
+ const record={
+  name,phone,reference:ref,
+  package:$("selectedplan").value,
+  date:new Date().toISOString(),
+  status:"PENDING"
+ };
+ let records=JSON.parse(localStorage.getItem("bz_payments")||"[]");
+ records.push(record);
+ localStorage.setItem("bz_payments",JSON.stringify(records));
+ $("paymentresult").textContent=
+ "Ombi limehifadhiwa kwenye kifaa hiki.\n"+
+ "Hali: PENDING (HALIJATHIBITISHWA).\n"+
+ "Muamala: "+ref+
+ "\nHakuna huduma iliyofunguliwa bado. Wasiliana na Admin kwa uhakiki.";
+ $("paymentresult").classList.remove("hidden");
+}
+
+function saveProfile(){
+ const name=$("accountname").value.trim();
+ const email=$("accountemail").value.trim();
+ if(!name||!email){notify("Jaza jina na email");return}
+ localStorage.setItem("bz_profile",JSON.stringify({name,email}));
+ $("profilemessage").textContent="Taarifa zimehifadhiwa kwenye kifaa hiki pekee.";
+ $("profilemessage").classList.remove("hidden");
+}
+
+(function(){
+ $("year").textContent=new Date().getFullYear();
+ const profile=JSON.parse(localStorage.getItem("bz_profile")||"null");
+ if(profile){
+  $("accountname").value=profile.name;
+  $("accountemail").value=profile.email;
+ }
+})();
+</script>
+</body>
+</html>
