@@ -250,132 +250,147 @@ Lipa Namba: 157444240 — PAULO ELIAS MKIWA.
 
 <script>
 /* =========================================
-   BOT ZONE CONFIGURATION
+  1. SUPABASE CONFIGURATION
 ========================================= */
 
-const SUPABASE_URL="https://wczqdyyepulrogwcuftb.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_KLQblhyexWXmYp9F1VYqPQ_9TiPC0Lo";
+const SUPABASE_URL =
+"https://wczqdyyepulrogwcuftb.supabase.co";
 
-const db=window.supabase.createClient(
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_KLQblhyexWXmYp9F1VYqPQ_9TiPC0Lo";
+
+const AI_FUNCTION_NAME = "bot-zone-ai";
+
+const AI_FUNCTION_URL =
+SUPABASE_URL + "/functions/v1/" + AI_FUNCTION_NAME;
+
+const db = window.supabase.createClient(
 SUPABASE_URL,
 SUPABASE_PUBLISHABLE_KEY
 );
 
-const AI_FUNCTION_NAME="bot-zone-ai";
+let currentUser = null;
+let isAdmin = false;
+let authType = "login";
+let selectedPackage = null;
+let packages = [];
+let bots = [];
+let activeBotSlug = null;
+let lastBotAnswer = "";
 
-let currentUser=null;
-let isAdmin=false;
-let authType='login';
-let selectedPackage=null;
-let packages=[];
-let bots=[];
-let activeBotSlug=null;
-let lastBotAnswer='';
+/* =========================================
+  2. DEFAULT BOTS
+========================================= */
 
-const defaultBots=[
-{name:'CV Maker',slug:'cv-maker',description:'Tengeneza CV ya kitaalamu.'},
-{name:'Math Solver',slug:'math-solver',description:'Tatua hesabu na pata maelezo ya hatua.'},
-{name:'Business Profit',slug:'business-profit',description:'Msaada wa biashara, gharama na faida.'},
-{name:'Translate',slug:'translate',description:'Tafsiri lugha mbalimbali.'},
-{name:'Study Assistant',slug:'study-assistant',description:'Msaidizi wa masomo na kujifunza.'},
-{name:'AI Chat',slug:'ai-chat',description:'Zungumza na AI kuhusu mada mbalimbali.'}
+const defaultBots = [
+{name:"CV Maker",slug:"cv-maker",description:"Tengeneza CV ya kitaalamu."},
+{name:"Math Solver",slug:"math-solver",description:"Tatua hesabu hatua kwa hatua."},
+{name:"Business Profit",slug:"business-profit",description:"Msaada wa biashara na faida."},
+{name:"Translate",slug:"translate",description:"Tafsiri lugha mbalimbali."},
+{name:"Study Assistant",slug:"study-assistant",description:"Msaidizi wa masomo."},
+{name:"AI Chat",slug:"ai-chat",description:"Zungumza na AI kuhusu mada mbalimbali."}
 ];
 
 /* =========================================
-   GENERAL FUNCTIONS
+  3. GENERAL FUNCTIONS
 ========================================= */
 
 function escapeHTML(value){
-return String(value??'').replace(/[&<>"']/g,function(c){
-return {
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c];
-});
+return String(value ?? "").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[c]);
 }
 
 function show(id){
-document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
+document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
 
 const page=document.getElementById(id);
 if(!page)return;
 
-page.classList.remove('hidden');
+page.classList.remove("hidden");
 
-if(id==='admin'&&isAdmin)loadAdmin();
-if(id==='account')refreshAccount();
-if(id==='bots')renderBots();
+if(id==="admin" && isAdmin)loadAdmin();
+if(id==="account")refreshAccount();
+if(id==="bots")renderBots();
 }
 
 function authMode(m){
 authType=m;
 
-document.getElementById('nameWrap').classList.toggle('hidden',m!=='signup');
-document.getElementById('authBtn').textContent=m==='signup'?'Jisajili':'Ingia';
+document.getElementById("nameWrap").classList.toggle("hidden",m!=="signup");
+document.getElementById("authBtn").textContent=m==="signup"?"Jisajili":"Ingia";
 
-document.getElementById('loginMode').classList.toggle('secondary',m!=='login');
-document.getElementById('signupMode').classList.toggle('secondary',m!=='signup');
+document.getElementById("loginMode").classList.toggle("secondary",m!=="login");
+document.getElementById("signupMode").classList.toggle("secondary",m!=="signup");
 
-document.getElementById('authMsg').textContent='';
+document.getElementById("authMsg").textContent="";
 }
 
 /* =========================================
-   AUTHENTICATION
+  4. AUTHENTICATION
 ========================================= */
 
 async function ensureProfile(u){
-const {error}=await db.from('profiles').upsert({
+const {error}=await db.from("profiles").upsert({
 id:u.id,
 display_name:u.user_metadata?.display_name||null
-},{onConflict:'id'});
+},{onConflict:"id"});
 
-if(error)console.warn('Profile:',error.message);
+if(error)console.warn("Profile:",error.message);
 }
 
 async function submitAuth(){
-const email=document.getElementById('email').value.trim();
-const password=document.getElementById('password').value;
-const msg=document.getElementById('authMsg');
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const msg=document.getElementById("authMsg");
 
 if(!email||!password){
-alert('Weka email na password.');
+alert("Weka email na password.");
 return;
 }
 
+msg.textContent="Inachakata...";
+
+try{
 let r;
 
-if(authType==='signup'){
-const displayName=document.getElementById('displayName').value.trim();
+if(authType==="signup"){
+const displayName=document.getElementById("displayName").value.trim();
+
+if(!displayName){
+msg.textContent="Weka jina lako.";
+return;
+}
 
 r=await db.auth.signUp({
-email,
-password,
+email,password,
 options:{data:{display_name:displayName}}
 });
 
-if(r.error){
-msg.textContent=r.error.message;
-return;
-}
+if(r.error)throw r.error;
 
 if(r.data.session&&r.data.user){
 await initUser(r.data.user);
+msg.textContent="Usajili umekamilika.";
+}else{
+msg.textContent="Usajili umetumwa. Angalia email yako kuthibitisha akaunti.";
 }
 
-msg.textContent='Usajili umetumwa. Angalia email kuthibitisha akaunti ikiwa inahitajika.';
 }else{
 r=await db.auth.signInWithPassword({email,password});
 
-if(r.error){
-msg.textContent=r.error.message;
-return;
-}
+if(r.error)throw r.error;
 
 await initUser(r.data.user);
-msg.textContent='Umeingia kikamilifu.';
+msg.textContent="Umeingia kikamilifu.";
+}
+
+}catch(e){
+msg.textContent=e.message||"Imeshindikana kuingia.";
 }
 }
 
@@ -383,17 +398,17 @@ async function initUser(u){
 if(!u)return;
 
 currentUser=u;
-isAdmin=u.app_metadata?.role==='admin';
+isAdmin=u.app_metadata?.role==="admin";
 
 await ensureProfile(u);
 
-document.getElementById('who').textContent=
-u.email+(isAdmin?' • ADMIN':'');
+document.getElementById("who").textContent=
+u.email+(isAdmin?" • ADMIN":"");
 
-document.getElementById('adminNav').classList.toggle('hidden',!isAdmin);
+document.getElementById("adminNav").classList.toggle("hidden",!isAdmin);
 
 refreshAccount();
-loadMyData();
+await loadMyData();
 }
 
 async function logout(){
@@ -402,77 +417,75 @@ await db.auth.signOut();
 currentUser=null;
 isAdmin=false;
 
-document.getElementById('who').textContent='Hujasajiliwa';
-document.getElementById('adminNav').classList.add('hidden');
+document.getElementById("who").textContent="Hujasajiliwa";
+document.getElementById("adminNav").classList.add("hidden");
 
 refreshAccount();
-show('home');
+show("home");
 }
 
 function refreshAccount(){
-document.getElementById('authArea').classList.toggle('hidden',!!currentUser);
-document.getElementById('userArea').classList.toggle('hidden',!currentUser);
+document.getElementById("authArea").classList.toggle("hidden",!!currentUser);
+document.getElementById("userArea").classList.toggle("hidden",!currentUser);
 
 if(currentUser){
-document.getElementById('profileInfo').innerHTML=
-'<b>'+escapeHTML(currentUser.email)+'</b><p class="muted">'+
-(isAdmin?'Admin':'Mteja')+'</p>';
+document.getElementById("profileInfo").innerHTML=
+"<b>"+escapeHTML(currentUser.email)+"</b><p class='muted'>"+
+(isAdmin?"Admin":"Mteja")+"</p>";
 }
 }
 
 /* =========================================
-   USER ACCOUNT DATA
+  5. USER DATA
 ========================================= */
 
 async function loadMyData(){
 if(!currentUser)return;
 
-const p=await db.from('payment_requests')
-.select('*')
-.eq('user_id',currentUser.id)
-.order('created_at',{ascending:false});
+const p=await db.from("payment_requests")
+.select("*")
+.eq("user_id",currentUser.id)
+.order("created_at",{ascending:false});
 
-document.getElementById('myPayments').innerHTML=p.error?
+document.getElementById("myPayments").innerHTML=p.error?
 escapeHTML(p.error.message):
 (p.data.length?p.data.map(x=>`
 <div class="notice">
 TSh ${Number(x.amount_tzs).toLocaleString()}
 • ${escapeHTML(x.transaction_reference)}
 • ${escapeHTML(x.status)}
-</div>
-`).join(''):'Hakuna maombi bado.');
+</div>`).join(""):"Hakuna maombi bado.");
 
-const s=await db.from('subscriptions')
-.select('*')
-.eq('user_id',currentUser.id)
-.order('created_at',{ascending:false});
+const s=await db.from("subscriptions")
+.select("*")
+.eq("user_id",currentUser.id)
+.order("created_at",{ascending:false});
 
-document.getElementById('mySubs').innerHTML=s.error?
+document.getElementById("mySubs").innerHTML=s.error?
 escapeHTML(s.error.message):
 (s.data.length?s.data.map(x=>`
 <div class="notice">
 ${escapeHTML(x.status)}
 • Mwisho ${new Date(x.ends_at).toLocaleDateString()}
-</div>
-`).join(''):'Hakuna subscription.');
+</div>`).join(""):"Hakuna subscription.");
 }
 
 /* =========================================
-   BOTS AND PACKAGES CATALOG
+  6. BOTS AND PACKAGES
 ========================================= */
 
 async function loadCatalog(){
-const b=await db.from('bots')
-.select('*')
-.eq('active',true)
-.order('created_at');
+const b=await db.from("bots")
+.select("*")
+.eq("active",true)
+.order("created_at");
 
 bots=b.error||!b.data.length?defaultBots:b.data;
 
-const p=await db.from('packages')
-.select('*')
-.eq('active',true)
-.order('price_tzs');
+const p=await db.from("packages")
+.select("*")
+.eq("active",true)
+.order("price_tzs");
 
 packages=p.error?[]:p.data;
 
@@ -481,67 +494,64 @@ renderPackages();
 }
 
 function renderBots(){
-document.getElementById('botGrid').innerHTML=bots.map(b=>`
+document.getElementById("botGrid").innerHTML=bots.map(b=>`
 <div class="card">
 <h3>🤖 ${escapeHTML(b.name)}</h3>
-<p class="muted">${escapeHTML(b.description||'')}</p>
+<p class="muted">${escapeHTML(b.description||"")}</p>
 <button onclick="openBot('${escapeHTML(b.slug)}')">Fungua bot</button>
-</div>
-`).join('');
+</div>`).join("");
 }
 
 function renderPackages(){
-document.getElementById('packageGrid').innerHTML=packages.length?
+document.getElementById("packageGrid").innerHTML=packages.length?
 packages.map(p=>`
 <div class="card">
 <span class="pill">${Number(p.duration_days)} siku</span>
 <h3>${escapeHTML(p.name)}</h3>
 <div class="price">TSh ${Number(p.price_tzs).toLocaleString()}</div>
 <button onclick="choosePackage('${escapeHTML(p.id)}')">Chagua kifurushi</button>
-</div>
-`).join(''):
+</div>`).join(""):
 '<div class="card">Hakuna vifurushi vilivyowekwa kwa sasa.</div>';
 }
 
 function choosePackage(id){
 if(!currentUser){
-show('account');
-alert('Ingia au jisajili kwanza.');
+show("account");
+alert("Ingia au jisajili kwanza.");
 return;
 }
 
 selectedPackage=packages.find(p=>p.id===id);
-
 if(!selectedPackage)return;
 
-document.getElementById('selectedPackage').textContent=
-selectedPackage.name+' — TSh '+Number(selectedPackage.price_tzs).toLocaleString();
+document.getElementById("selectedPackage").textContent=
+selectedPackage.name+" — TSh "+Number(selectedPackage.price_tzs).toLocaleString();
 
-document.getElementById('payBox').classList.remove('hidden');
+document.getElementById("payBox").classList.remove("hidden");
 }
 
 /* =========================================
-   PAYMENT REQUEST
+  7. PAYMENT REQUEST
 ========================================= */
 
 async function sendPayment(){
 if(!currentUser||!selectedPackage)return;
 
-const phone=document.getElementById('payerPhone').value.trim();
-const ref=document.getElementById('txnRef').value.trim();
+const phone=document.getElementById("payerPhone").value.trim();
+const ref=document.getElementById("txnRef").value.trim();
 
 if(!phone||!ref){
-alert('Jaza simu na transaction ID.');
+alert("Jaza simu na transaction ID.");
 return;
 }
 
-const {error}=await db.from('payment_requests').insert({
+const {error}=await db.from("payment_requests").insert({
 user_id:currentUser.id,
 package_id:selectedPackage.id,
 amount_tzs:selectedPackage.price_tzs,
 payer_phone:phone,
 transaction_reference:ref,
-status:'pending'
+status:"pending"
 });
 
 if(error){
@@ -549,35 +559,37 @@ alert(error.message);
 return;
 }
 
-alert('Ombi limetumwa. Subiri Admin athibitishe.');
+alert("Ombi limetumwa. Subiri Admin athibitishe.");
 
-document.getElementById('payBox').classList.add('hidden');
-document.getElementById('payerPhone').value='';
-document.getElementById('txnRef').value='';
+document.getElementById("payBox").classList.add("hidden");
+document.getElementById("payerPhone").value="";
+document.getElementById("txnRef").value="";
 
 loadMyData();
 }
 
 /* =========================================
-   AI BOT INTERFACE
+  8. OPEN AI BOT
 ========================================= */
 
 function openBot(slug){
 if(!currentUser){
-show('account');
-alert('Ingia kwanza ili kutumia AI Bots.');
+show("account");
+alert("Ingia kwanza ili kutumia AI Bots.");
 return;
 }
 
 activeBotSlug=slug;
-lastBotAnswer='';
+lastBotAnswer="";
 
-const bot=bots.find(x=>x.slug===slug)||defaultBots.find(x=>x.slug===slug);
+const bot=bots.find(x=>x.slug===slug)||
+defaultBots.find(x=>x.slug===slug);
+
 const title=bot?.name||slug;
-const description=bot?.description||'Msaidizi wako wa AI';
+const description=bot?.description||"Msaidizi wako wa AI";
 
-const panel=document.getElementById('toolPanel');
-panel.classList.remove('hidden');
+const panel=document.getElementById("toolPanel");
+panel.classList.remove("hidden");
 
 panel.innerHTML=`
 <div class="bot-heading">
@@ -585,18 +597,17 @@ panel.innerHTML=`
 <h3>🤖 ${escapeHTML(title)}</h3>
 <p class="muted">${escapeHTML(description)}</p>
 </div>
-<span class="pill">AI API</span>
+<span class="pill">REAL AI CONNECTION</span>
 </div>
 
 <div class="notice">
-Karibu! Andika swali au maelekezo yako hapa chini.
-AI itakusaidia kulingana na kazi ya bot hii.
+Karibu! Andika swali lako hapa chini. AI itakusaidia.
 </div>
 
 <label>Ujumbe wako</label>
 
 <textarea id="botMessage" maxlength="6000"
-placeholder="${escapeHTML('Andika hapa unachotaka '+title+' ikusaidie...')}"></textarea>
+placeholder="Andika hapa unachotaka AI ikusaidie..."></textarea>
 
 <div class="row">
 <button id="askBotButton" onclick="askBot()">Tuma kwa AI</button>
@@ -614,142 +625,190 @@ Pakua jibu
 </button>
 `;
 
-const input=document.getElementById('botMessage');
+const input=document.getElementById("botMessage");
 
-input.addEventListener('keydown',function(event){
-if(event.key==='Enter'&&!event.shiftKey){
+input.addEventListener("keydown",function(event){
+if(event.key==="Enter"&&!event.shiftKey){
 event.preventDefault();
 askBot();
 }
 });
 
-panel.scrollIntoView({behavior:'smooth',block:'start'});
+panel.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 /* =========================================
-   REAL AI CONNECTION
-   Supabase Edge Function: bot-zone-ai
+  9. REAL SUPABASE AI CONNECTION
 ========================================= */
 
 async function askBot(){
+
 if(!currentUser){
-alert('Ingia kwanza.');
+alert("Ingia kwanza.");
 return;
 }
 
-const input=document.getElementById('botMessage');
-const output=document.getElementById('botOutput');
-const status=document.getElementById('botStatus');
-const button=document.getElementById('askBotButton');
+const input=document.getElementById("botMessage");
+const output=document.getElementById("botOutput");
+const status=document.getElementById("botStatus");
+const button=document.getElementById("askBotButton");
 
 if(!input||!output||!status||!button)return;
 
 const message=input.value.trim();
 
 if(!message){
-alert('Andika ujumbe kwanza.');
+alert("Andika swali kwanza.");
 return;
 }
 
 if(message.length>6000){
-alert('Ujumbe ni mrefu sana.');
+alert("Ujumbe ni mrefu sana.");
 return;
 }
 
 button.disabled=true;
-button.textContent='Inatuma...';
-status.textContent='AI inafikiria. Tafadhali subiri...';
-output.textContent='';
+button.textContent="Inatuma...";
+status.textContent="AI inafikiria. Tafadhali subiri...";
+output.textContent="";
 
 try{
 
-/* Hakikisha bado kuna session ya mtumiaji */
-const {data:sessionData,error:sessionError}=await db.auth.getSession();
+/* Pata session ya mtumiaji */
+const {data:sessionData,error:sessionError}=
+await db.auth.getSession();
 
 if(sessionError)throw sessionError;
 
-if(!sessionData.session){
-throw new Error('Session imeisha. Ingia tena kwenye akaunti yako.');
+const session=sessionData.session;
+
+if(!session){
+throw new Error("Session imeisha. Ingia tena kwenye akaunti yako.");
 }
 
-/* Tuma ombi kwa Edge Function */
-const {data,error}=await db.functions.invoke(AI_FUNCTION_NAME,{
-body:{
+/* Tuma POST moja kwa moja kwa Edge Function */
+const response=await fetch(AI_FUNCTION_URL,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"apikey":SUPABASE_PUBLISHABLE_KEY,
+"Authorization":"Bearer "+session.access_token
+},
+body:JSON.stringify({
 bot:activeBotSlug,
 message:message
-}
+})
 });
 
-if(error){
-let detail=error.message||'Tatizo la kuwasiliana na AI.';
+/* Soma majibu ya server */
+const raw=await response.text();
+
+let data={};
 
 try{
-if(error.context&&typeof error.context.json==='function'){
-const info=await error.context.json();
-detail=info.error||info.message||detail;
-}
-}catch(e){}
-
-throw new Error(detail);
+data=raw?JSON.parse(raw):{};
+}catch(e){
+data={message:raw};
 }
 
-if(data?.error){
+/* Kagua HTTP status */
+if(!response.ok){
+
+if(response.status===401){
+throw new Error(
+"401 Unauthorized: Supabase imekataa ruhusa. Hakikisha session ya mtumiaji ni sahihi na mipangilio ya JWT ya Function inaruhusu ombi hili."
+);
+}
+
+if(response.status===404){
+throw new Error("404: Edge Function haijapatikana. Kagua jina la bot-zone-ai na deployment.");
+}
+
+if(response.status===429){
+throw new Error("AI imepokea maombi mengi. Subiri kidogo kisha ujaribu tena.");
+}
+
+throw new Error(
+data.error||data.message||
+("HTTP "+response.status+": "+response.statusText)
+);
+}
+
+/* Kagua majibu ya AI */
+if(data.error){
 throw new Error(data.error);
 }
 
-if(!data||typeof data.answer!=='string'||!data.answer.trim()){
-throw new Error('AI haijarudisha jibu. Jaribu tena.');
+/* Kubali majina ya kawaida ya response */
+const answer=
+data.answer||
+data.reply||
+data.response||
+data.content||
+data.result;
+
+if(typeof answer!=="string"||!answer.trim()){
+throw new Error(
+"Function imejibu lakini haijarudisha jibu la maandishi. Inatarajiwa JSON yenye field answer."
+);
 }
 
-lastBotAnswer=data.answer;
-output.textContent=data.answer;
-status.textContent='✓ Jibu limepatikana.';
+lastBotAnswer=answer;
+
+output.textContent=answer;
+status.textContent="✓ AI imejibu kikamilifu.";
 
 }catch(error){
-console.error('BOT ZONE AI ERROR:',error);
 
-output.textContent='Imeshindikana kupata jibu: '+error.message;
-status.textContent='Kuna tatizo la muunganisho.';
+console.error("BOT ZONE AI ERROR:",error);
+
+output.textContent=
+"Imeshindikana kupata jibu: "+error.message;
+
+status.textContent="Tatizo la muunganisho wa AI.";
 
 }finally{
+
 button.disabled=false;
-button.textContent='Tuma kwa AI';
+button.textContent="Tuma kwa AI";
+
 }
+
 }
+
+/* =========================================
+  10. CLEAR AND DOWNLOAD AI ANSWERS
+========================================= */
 
 function clearBotChat(){
-const input=document.getElementById('botMessage');
-const output=document.getElementById('botOutput');
-const status=document.getElementById('botStatus');
+const input=document.getElementById("botMessage");
+const output=document.getElementById("botOutput");
+const status=document.getElementById("botStatus");
 
-if(input)input.value='';
-if(output)output.textContent='Jibu la AI litaonekana hapa.';
-if(status)status.textContent='';
+if(input)input.value="";
+if(output)output.textContent="Jibu la AI litaonekana hapa.";
+if(status)status.textContent="";
 
-lastBotAnswer='';
+lastBotAnswer="";
 }
 
 function downloadBotAnswer(){
 if(!lastBotAnswer.trim()){
-alert('Hakuna jibu la kupakua.');
+alert("Hakuna jibu la kupakua.");
 return;
 }
 
 downloadText(
-(activeBotSlug||'bot-zone')+'-jibu.txt',
+(activeBotSlug||"bot-zone")+"-jibu.txt",
 lastBotAnswer
 );
 }
 
-/* =========================================
-   DOWNLOAD TEXT
-========================================= */
-
 function downloadText(name,text){
-const a=document.createElement('a');
+const a=document.createElement("a");
 
 const u=URL.createObjectURL(
-new Blob([text],{type:'text/plain;charset=utf-8'})
+new Blob([text],{type:"text/plain;charset=utf-8"})
 );
 
 a.href=u;
@@ -762,17 +821,17 @@ URL.revokeObjectURL(u);
 }
 
 /* =========================================
-   ADMIN DASHBOARD
+  11. ADMIN DASHBOARD
 ========================================= */
 
 async function loadAdmin(){
 if(!isAdmin)return;
 
-const r=await db.from('payment_requests')
-.select('*')
-.order('created_at',{ascending:false});
+const r=await db.from("payment_requests")
+.select("*")
+.order("created_at",{ascending:false});
 
-document.getElementById('adminPayments').innerHTML=r.error?
+document.getElementById("adminPayments").innerHTML=r.error?
 escapeHTML(r.error.message):
 (r.data.length?`
 <table>
@@ -788,115 +847,111 @@ ${r.data.map(x=>`
 <td>${escapeHTML(x.transaction_reference)}</td>
 <td>${escapeHTML(x.status)}</td>
 <td>
-${x.status==='pending'?`
+${x.status==="pending"?`
 <button onclick="reviewPayment('${escapeHTML(x.id)}','approved')">Approve</button>
 <button class="danger" onclick="reviewPayment('${escapeHTML(x.id)}','rejected')">Reject</button>
-`:'—'}
+`:"—"}
 </td>
-</tr>
-`).join('')}
-</table>
-`:'Hakuna maombi.');
+</tr>`).join("")}
+</table>`:"Hakuna maombi.");
 
-const p=await db.from('packages')
-.select('*')
-.order('created_at',{ascending:false});
+const p=await db.from("packages")
+.select("*")
+.order("created_at",{ascending:false});
 
-document.getElementById('adminPackages').innerHTML=p.error?
+document.getElementById("adminPackages").innerHTML=p.error?
 escapeHTML(p.error.message):
 (p.data||[]).map(x=>`
 <div class="notice">
 ${escapeHTML(x.name)}
 • TSh ${Number(x.price_tzs).toLocaleString()}
 • ${Number(x.duration_days)} siku
-• ${x.active?'Active':'Inactive'}
+• ${x.active?"Active":"Inactive"}
 <button class="secondary" onclick="togglePackage('${escapeHTML(x.id)}',${!x.active})">
-${x.active?'Zima':'Washa'}
+${x.active?"Zima":"Washa"}
 </button>
-</div>
-`).join('');
+</div>`).join("");
 
-const b=await db.from('bots')
-.select('*')
-.order('created_at');
+const b=await db.from("bots")
+.select("*")
+.order("created_at");
 
-document.getElementById('adminBots').innerHTML=b.error?
+document.getElementById("adminBots").innerHTML=b.error?
 escapeHTML(b.error.message):
 (b.data||[]).map(x=>`
 <div class="notice">
 ${escapeHTML(x.name)}
-• ${x.active?'Active':'Inactive'}
+• ${x.active?"Active":"Inactive"}
 <button class="secondary" onclick="toggleBot('${escapeHTML(x.id)}',${!x.active})">
-${x.active?'Zima':'Washa'}
+${x.active?"Zima":"Washa"}
 </button>
-</div>
-`).join('');
+</div>`).join("");
 }
 
 async function reviewPayment(id,status){
 if(!isAdmin)return;
 
-const {error}=await db.from('payment_requests')
+const {error}=await db.from("payment_requests")
 .update({
 status,
-admin_note:'Reviewed by admin',
+admin_note:"Reviewed by admin",
 reviewed_at:new Date().toISOString()
 })
-.eq('id',id);
+.eq("id",id);
 
 if(error){
 alert(error.message);
 return;
 }
 
-if(status==='approved'){
-const q=await db.from('payment_requests')
-.select('user_id,package_id')
-.eq('id',id)
+if(status==="approved"){
+const q=await db.from("payment_requests")
+.select("user_id,package_id")
+.eq("id",id)
 .single();
 
 if(!q.error&&q.data.package_id){
-const p=await db.from('packages')
-.select('duration_days')
-.eq('id',q.data.package_id)
+const p=await db.from("packages")
+.select("duration_days")
+.eq("id",q.data.package_id)
 .single();
 
 if(!p.error){
 const start=new Date();
 const end=new Date(start.getTime()+p.data.duration_days*86400000);
 
-const ins=await db.from('subscriptions').insert({
+const ins=await db.from("subscriptions").insert({
 user_id:q.data.user_id,
 package_id:q.data.package_id,
-status:'active',
+status:"active",
 starts_at:start.toISOString(),
 ends_at:end.toISOString()
 });
 
 if(ins.error){
-alert('Subscription haikuundwa: '+ins.error.message);
+alert("Subscription haikuundwa: "+ins.error.message);
 }
 }
 }
 }
 
-alert('Ombi limehakikiwa.');
+alert("Ombi limehakikiwa.");
 loadAdmin();
 }
 
 async function addPackage(){
 if(!isAdmin)return;
 
-const name=document.getElementById('newPackName').value.trim();
-const price=Number(document.getElementById('newPackPrice').value);
-const days=Number(document.getElementById('newPackDays').value);
+const name=document.getElementById("newPackName").value.trim();
+const price=Number(document.getElementById("newPackPrice").value);
+const days=Number(document.getElementById("newPackDays").value);
 
 if(!name||price<1||days<1){
-alert('Jaza taarifa zote.');
+alert("Jaza taarifa zote.");
 return;
 }
 
-const r=await db.from('packages').insert({
+const r=await db.from("packages").insert({
 name,
 price_tzs:price,
 duration_days:days,
@@ -908,7 +963,7 @@ alert(r.error.message);
 return;
 }
 
-alert('Kifurushi kimeongezwa.');
+alert("Kifurushi kimeongezwa.");
 loadAdmin();
 loadCatalog();
 }
@@ -916,25 +971,22 @@ loadCatalog();
 async function addBot(){
 if(!isAdmin)return;
 
-const name=document.getElementById('newBotName').value.trim();
-const slug=document.getElementById('newBotSlug').value.trim();
-const description=document.getElementById('newBotDesc').value.trim();
+const name=document.getElementById("newBotName").value.trim();
+const slug=document.getElementById("newBotSlug").value.trim();
+const description=document.getElementById("newBotDesc").value.trim();
 
 if(!name||!slug){
-alert('Jaza jina na slug.');
+alert("Jaza jina na slug.");
 return;
 }
 
 if(!/^[a-z0-9-]+$/.test(slug)){
-alert('Slug itumie herufi ndogo, namba au alama ya - pekee.');
+alert("Slug itumie herufi ndogo, namba au alama ya - pekee.");
 return;
 }
 
-const r=await db.from('bots').insert({
-name,
-slug,
-description,
-active:true
+const r=await db.from("bots").insert({
+name,slug,description,active:true
 });
 
 if(r.error){
@@ -942,7 +994,7 @@ alert(r.error.message);
 return;
 }
 
-alert('Bot imeongezwa.');
+alert("Bot imeongezwa.");
 loadAdmin();
 loadCatalog();
 }
@@ -950,9 +1002,9 @@ loadCatalog();
 async function togglePackage(id,active){
 if(!isAdmin)return;
 
-const r=await db.from('packages')
+const r=await db.from("packages")
 .update({active})
-.eq('id',id);
+.eq("id",id);
 
 if(r.error){
 alert(r.error.message);
@@ -966,9 +1018,9 @@ loadCatalog();
 async function toggleBot(id,active){
 if(!isAdmin)return;
 
-const r=await db.from('bots')
+const r=await db.from("bots")
 .update({active})
-.eq('id',id);
+.eq("id",id);
 
 if(r.error){
 alert(r.error.message);
@@ -980,43 +1032,65 @@ loadCatalog();
 }
 
 /* =========================================
-   AUTH SESSION LISTENER
+  12. AUTH SESSION LISTENER
 ========================================= */
 
-db.auth.onAuthStateChange((event,session)=>{
+let initializedUserId=null;
+
+db.auth.onAuthStateChange(async(event,session)=>{
+
 if(session?.user){
-if(event==='SIGNED_IN'||event==='INITIAL_SESSION'||event==='TOKEN_REFRESHED'){
+
+currentUser=session.user;
+
+if(initializedUserId!==session.user.id){
+initializedUserId=session.user.id;
+
+setTimeout(()=>{
 initUser(session.user);
+},0);
 }
+
 }else{
+
+initializedUserId=null;
 currentUser=null;
 isAdmin=false;
 
-document.getElementById('who').textContent='Hujasajiliwa';
-document.getElementById('adminNav').classList.add('hidden');
+document.getElementById("who").textContent="Hujasajiliwa";
+document.getElementById("adminNav").classList.add("hidden");
 
 refreshAccount();
+
 }
+
 });
 
 /* =========================================
-   START APPLICATION
+  13. START APPLICATION
 ========================================= */
 
 (async()=>{
-authMode('login');
+try{
+
+authMode("login");
+
 await loadCatalog();
 
 const {data,error}=await db.auth.getSession();
 
-if(error){
-console.error(error.message);
-}
+if(error)throw error;
 
 if(data?.session?.user){
+initializedUserId=data.session.user.id;
 await initUser(data.session.user);
 }
+
+}catch(e){
+console.error("BOT ZONE START ERROR:",e);
+}
 })();
+
 </script>
 </body>
 </html>
